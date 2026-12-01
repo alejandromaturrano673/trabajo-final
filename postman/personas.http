@@ -1,0 +1,67 @@
+@apiUrl = http://localhost:3000/api/personas
+@itemId = {{create.response.body.id}}
+
+###
+
+GET {{apiUrl}}
+
+### Probar exito
+
+# @name create
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "dni": "43000001",
+  "apellidos": "Rojas Huamán",
+  "nombres": "Sofía Valentina",
+  "genero": "Femenino",
+  "fechaNacimiento": "1994-05-22",
+  "tipoContrato": "Directo",
+  "telefono": "954321987",
+  "direccion": "Av. Benavides 890, Miraflores",
+  "area_trabajo": "Recursos Humanos",
+  "cargo": "Analista de Personal",
+  "correo_corporativo": "sofia.rojas@solperu.com.pe"
+}
+
+### Probar fallo
+
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "dni": "123",
+  "apellidos": "",
+  "nombres": "",
+  "genero": "",
+  "fechaNacimiento": "",
+  "tipoContrato": ""
+}
+
+###
+
+GET {{apiUrl}}/{{itemId}}
+
+###
+
+PUT {{apiUrl}}/{{itemId}}
+content-type: application/json
+
+{
+  "dni": "43000001",
+  "apellidos": "Rojas Huamán",
+  "nombres": "Sofía Valentina",
+  "genero": "Femenino",
+  "fechaNacimiento": "1994-05-22",
+  "tipoContrato": "Tercero",
+  "telefono": "999111222",
+  "direccion": "Calle Los Pinos 450, San Isidro",
+  "area_trabajo": "Recursos Humanos",
+  "cargo": "Coordinadora de Personal",
+  "correo_corporativo": "sofia.rojas@solperu.com.pe"
+}
+
+###
+
+DELETE {{apiUrl}}/{{itemId}}

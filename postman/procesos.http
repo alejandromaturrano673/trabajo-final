@@ -1,0 +1,57 @@
+@apiUrl = http://localhost:3000/api/procesos
+@itemId = {{create.response.body.id}}
+
+###
+
+GET {{apiUrl}}
+
+### Probar exito
+
+# @name create
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "nombre_proceso": "Elección Comité de Capacitación - SOLPERU 2026",
+  "descripcion": "Elección de representantes para el comité de capacitación.",
+  "sede": "Sede Central Lima",
+  "fecha_inicio": "2026-12-20",
+  "fecha_fin": "2026-12-20",
+  "estado": "ACTIVO"
+}
+
+### Probar fallo
+
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "nombre_proceso": "",
+  "descripcion": "",
+  "sede": "",
+  "fecha_inicio": "",
+  "fecha_fin": "",
+  "estado": "OTRO"
+}
+
+###
+
+GET {{apiUrl}}/{{itemId}}
+
+###
+
+PUT {{apiUrl}}/{{itemId}}
+content-type: application/json
+
+{
+  "nombre_proceso": "Elección Comité de Capacitación - SOLPERU 2026",
+  "descripcion": "Elección de representantes para el comité de capacitación.",
+  "sede": "Todas las Sedes",
+  "fecha_inicio": "2026-12-20",
+  "fecha_fin": "2026-12-22",
+  "estado": "ACTIVO"
+}
+
+###
+
+DELETE {{apiUrl}}/{{itemId}}

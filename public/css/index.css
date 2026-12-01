@@ -1,0 +1,43 @@
+.bienvenida {
+  padding: 2rem;
+}
+
+.bienvenida__texto {
+  max-width: 65ch;
+  margin-bottom: 0;
+  color: var(--color-texto-suave);
+}
+
+.accesos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.acceso {
+  display: block;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.acceso:hover {
+  border-color: var(--color-primario);
+}
+
+.acceso__titulo {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+.acceso__texto {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}

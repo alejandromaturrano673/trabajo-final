@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio - SOLPERU</title>
+    <link rel="stylesheet" href="./css/estilos.css" />
+    <link rel="stylesheet" href="./css/inicio.css" />
+    <script src="./js/components.js"></script>
+    <script src="./js/api.js"></script>
+  </head>
+  <body>
+    <mi-navbar activo="inicio"></mi-navbar>
+
+    <main class="contenedor">
+      <h1 class="pagina__titulo">Resultados del proceso</h1>
+      <p class="pagina__subtitulo" id="subtituloProceso">
+        Cargando información del proceso...
+      </p>
+
+      <div class="info" id="infoProceso"></div>
+
+      <div class="panel">
+        <h2 class="panel__titulo">Resultados por candidato</h2>
+
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Candidato</th>
+              <th>Slogan</th>
+              <th>Votos</th>
+              <th>Porcentaje</th>
+            </tr>
+          </thead>
+          <tbody id="tablaResultados">
+            <tr>
+              <td class="tabla__vacia" colspan="5">Cargando resultados...</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="nota" id="totalVotos"></p>
+      </div>
+    </main>
+
+    <script src="./js/inicio.js"></script>
+  </body>
+</html>

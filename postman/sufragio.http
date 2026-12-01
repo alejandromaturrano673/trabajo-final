@@ -1,0 +1,43 @@
+@apiUrl = http://localhost:3000/api/sufragio
+
+### Verificar habilitacion (DNI habilitado)
+GET {{apiUrl}}/habilitacion?dni=42000015&proceso=1
+
+### Verificar habilitacion (DNI que ya voto)
+GET {{apiUrl}}/habilitacion?dni=42000010&proceso=1
+
+### Verificar habilitacion (DNI inexistente)
+GET {{apiUrl}}/habilitacion?dni=40000000&proceso=1
+
+### Verificar habilitacion (proceso inhabilitado)
+GET {{apiUrl}}/habilitacion?dni=42000015&proceso=3
+
+### Registrar voto
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "dni": "42000015",
+  "candidatoId": 1,
+  "proceso": 1
+}
+
+### Intentar votar dos veces (debe devolver 409)
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "dni": "42000015",
+  "candidatoId": 1,
+  "proceso": 1
+}
+
+### Intentar votar en proceso inhabilitado (debe devolver 400)
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "dni": "42000016",
+  "candidatoId": 7,
+  "proceso": 3
+}

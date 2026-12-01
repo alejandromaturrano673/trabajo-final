@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sufragio - SOLPERU</title>
+    <link rel="stylesheet" href="./css/estilos.css" />
+    <link rel="stylesheet" href="./css/sufragio.css" />
+    <script src="./js/components.js"></script>
+    <script src="./js/api.js"></script>
+  </head>
+  <body>
+    <mi-navbar activo="sufragio"></mi-navbar>
+
+    <main class="contenedor">
+      <h1 class="pagina__titulo">Sufragio</h1>
+      <p class="pagina__subtitulo" id="subtituloProceso">
+        Cargando información del proceso...
+      </p>
+
+      <div class="panel">
+        <h2 class="panel__titulo">Paso 1 - Identificación</h2>
+
+        <form class="formulario-dni" id="formDni">
+          <div class="campo">
+            <label for="dni">Número de DNI</label>
+            <input
+              id="dni"
+              name="dni"
+              type="text"
+              maxlength="8"
+              placeholder="Ej. 40567890"
+              required
+            />
+          </div>
+          <button class="boton" type="submit">Validar DNI</button>
+        </form>
+
+        <p class="mensaje oculto" id="mensajeDni"></p>
+
+        <p class="nota">
+          El sufragio solo está disponible el día del proceso y dentro del
+          horario indicado.
+        </p>
+      </div>
+
+      <div class="panel oculto" id="pasoDos">
+        <h2 class="panel__titulo">Paso 2 - Elija a su candidato</h2>
+
+        <form id="formVoto">
+          <div class="boleta" id="opcionesCandidato"></div>
+
+          <p class="mensaje oculto" id="mensajeVoto"></p>
+
+          <button class="boton" type="submit">Sufragar</button>
+        </form>
+      </div>
+    </main>
+
+    <script src="./js/sufragio.js"></script>
+  </body>
+</html>

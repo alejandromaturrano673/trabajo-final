@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Procesos - SOLPERU</title>
+    <link rel="stylesheet" href="./css/estilos.css" />
+    <link rel="stylesheet" href="./css/procesos.css" />
+    <script src="./js/components.js"></script>
+    <script src="./js/api.js"></script>
+  </head>
+  <body>
+    <mi-navbar activo="procesos"></mi-navbar>
+
+    <main class="contenedor">
+      <h1 class="pagina__titulo" id="tituloProceso">Procesos de elección</h1>
+      <p class="pagina__subtitulo" id="objetivoProceso">
+        Cargando información del proceso...
+      </p>
+
+      <div class="info" id="infoProceso"></div>
+
+      <div class="panel">
+        <h2 class="panel__titulo">Candidatos y propuestas</h2>
+        <div class="candidatos" id="listaCandidatos">
+          <p class="nota">Cargando candidatos...</p>
+        </div>
+      </div>
+    </main>
+
+    <script src="./js/procesos.js"></script>
+  </body>
+</html>

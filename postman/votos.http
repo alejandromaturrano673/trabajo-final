@@ -1,0 +1,67 @@
+@apiUrl = http://localhost:3000/api/votos
+@itemId = {{create.response.body.id}}
+
+###
+
+GET {{apiUrl}}
+
+###
+
+GET {{apiUrl}}?proceso=1
+
+### Probar exito
+
+# @name create
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "id_proceso": 1,
+  "id_persona": 15,
+  "id_candidato": 1,
+  "canal_voto": "WEB"
+}
+
+### Probar fallo: persona que ya voto en el proceso 1
+
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "id_proceso": 1,
+  "id_persona": 10,
+  "id_candidato": 1,
+  "canal_voto": "WEB"
+}
+
+### Probar fallo: proceso inhabilitado
+
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "id_proceso": 3,
+  "id_persona": 15,
+  "id_candidato": 7,
+  "canal_voto": "WEB"
+}
+
+###
+
+GET {{apiUrl}}/{{itemId}}
+
+###
+
+PUT {{apiUrl}}/{{itemId}}
+content-type: application/json
+
+{
+  "id_proceso": 1,
+  "id_persona": 15,
+  "id_candidato": 2,
+  "canal_voto": "APP_MOVIL"
+}
+
+###
+
+DELETE {{apiUrl}}/{{itemId}}

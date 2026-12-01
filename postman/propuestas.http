@@ -1,0 +1,61 @@
+@apiUrl = http://localhost:3000/api/propuestas
+@itemId = {{create.response.body.id}}
+
+###
+
+GET {{apiUrl}}
+
+###
+
+GET {{apiUrl}}?candidato=1
+
+### Probar exito
+
+# @name create
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "id_candidato": 1,
+  "codigo_propuesta": "PROP-28",
+  "titulo": "Simulacros de evacuación",
+  "descripcion": "Simulacros semestrales en todas las sedes de SOLPERU.",
+  "eje_tematico": "Prevención",
+  "plazo_ejecucion": "Mediano plazo (3-6 meses)"
+}
+
+### Probar fallo
+
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "id_candidato": 0,
+  "codigo_propuesta": "",
+  "titulo": "",
+  "descripcion": "",
+  "eje_tematico": "",
+  "plazo_ejecucion": ""
+}
+
+###
+
+GET {{apiUrl}}/{{itemId}}
+
+###
+
+PUT {{apiUrl}}/{{itemId}}
+content-type: application/json
+
+{
+  "id_candidato": 1,
+  "codigo_propuesta": "PROP-28",
+  "titulo": "Simulacros de evacuación",
+  "descripcion": "Simulacros trimestrales en todas las sedes de SOLPERU.",
+  "eje_tematico": "Prevención",
+  "plazo_ejecucion": "Corto plazo (1-3 meses)"
+}
+
+###
+
+DELETE {{apiUrl}}/{{itemId}}

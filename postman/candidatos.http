@@ -1,0 +1,60 @@
+@apiUrl = http://localhost:3000/api/candidatos
+@itemId = {{create.response.body.id}}
+
+###
+
+GET {{apiUrl}}
+
+###
+
+GET {{apiUrl}}?proceso=1
+
+### Probar exito
+
+# @name create
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "id_proceso": 1,
+  "id_persona": 10,
+  "numero_lista": 4,
+  "lista_postulacion": "Lista 4 - Compromiso Total",
+  "lema_campana": "Trabajamos por ti.",
+  "fecha_inscripcion": "2026-11-25 10:00:00"
+}
+
+### Probar fallo
+
+POST {{apiUrl}}
+content-type: application/json
+
+{
+  "id_proceso": 0,
+  "id_persona": 0,
+  "numero_lista": 0,
+  "lista_postulacion": "",
+  "lema_campana": ""
+}
+
+###
+
+GET {{apiUrl}}/{{itemId}}
+
+###
+
+PUT {{apiUrl}}/{{itemId}}
+content-type: application/json
+
+{
+  "id_proceso": 1,
+  "id_persona": 10,
+  "numero_lista": 4,
+  "lista_postulacion": "Lista 4 - Compromiso Total",
+  "lema_campana": "Trabajamos por ti y para ti.",
+  "fecha_inscripcion": "2026-11-25 10:00:00"
+}
+
+###
+
+DELETE {{apiUrl}}/{{itemId}}

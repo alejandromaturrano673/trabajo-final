@@ -1,0 +1,22 @@
+Diseña la aplicación que resuelva el siguiente problema:
+
+La empresa "SOLPERU" cuenta con miles de trabajadores, los cuales semestralmente deben elegir a través del proceso de sufragio obligatorio, a sus representantes para los diferentes comités que los representarán. Es así, que se solicita al área de TI diseñar una aplicación que permita:
+
+1. Generar un proceso de elección, el cual estará disponible por un único día y en un intervalo de hora definido, sin embargo, debemos saber cuándo se creó, el objetivo y el periodo para el que servirá.
+
+2. En un proceso de elección, solo se podrá registrar un máximo de 5 candidatos, cada uno identificado por su slogan y un mínimo de 3 propuestas (este último dato solo es referencial y no tiene utilidad para el proceso final).
+
+3. Se debe tener un control de todo el personal, con sus datos básicos: id, dni, apellidos, nombres, género, fechanacimiento, tipocontrato (directo, tercero)
+
+4. Siempre que el proceso de elección esté habilitado, el personal podrá sufragar a través de una aplicación Web, en donde se solicite como primer paso el número de su DNI. La aplicación deberá validar que la persona no haya sufragado en ese proceso, de lo contrario no le permitiría marcar su elección. De lo contrario, podrá sufragar eligiendo con un clic al candidato de su elección, la aplicación deberá solicitarle confirmación (¿Está seguro que...?)
+
+5. Además, la aplicación deberá mostrar los resultados del proceso de elección.
+
+---
+
+Interfaz gráfica (UI)
+06. index.html (navbar: INICIO - PROCESOS - TRABAJADORES - SUFRAGIO)
+07. INICIO -> inicio.html (se visualizaran los resultados - Tabla)
+08. PROCESOS -> procesos.html (Permite visualizar el procesos, sus candidatos y propuestas)
+09. TRABAJADORES -> trabajadores.html (insertar/listar)
+10. SUFRAGIO -> sufragio.html (solicita DNI -> elegir candidato -> confirmar)
